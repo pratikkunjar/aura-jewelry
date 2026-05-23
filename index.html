@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | High-End Jewelry</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,400&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #050505;
+            --bg-dark: #121212;
+            --grey-light: #f5f5f5;
+            --grey-mid: #333333;
+            --gold: #C9A84C;
+            --gold-glow: rgba(201, 168, 76, 0.3);
+            --silver: #E8E8E8;
+            --text-main: #FFFFFF;
+            --text-dim: #D1D1D1;
+            --transition: all 1s cubic-bezier(0.19, 1, 0.22, 1);
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: 'Cormorant Garamond', serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        /* --- Custom Cursor --- */
+        #cursor {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: #fff;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+        }
+        #cursor-ring {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.15s ease-out;
+        }
+
+        /* --- Global Scroll Progress --- */
+        #progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--gold), #fff);
+            z-index: 10000;
+            width: 0%;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2.5rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: 0.6rem;
+            transition: var(--transition);
+        }
+        .logo:hover { color: var(--gold); }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.65rem;
+            letter-spacing: 0.3rem;
+            text-transform: uppercase;
+            opacity: 0.5;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { opacity: 1; letter-spacing: 0.4rem; }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 10rem 10%;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            overflow: hidden;
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.8) 100%);
+            z-index: 1;
+        }
+
+        .content-box { 
+            position: relative; 
+            z-index: 2; 
+            max-width: 800px;
+        }
+
+        /* --- Page 1: Entrance (HERO) --- */
+        .hero {
+            background-image: url('hero.png');
+            text-align: center;
+            align-items: center;
+        }
+        .hero .overlay {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.9) 100%);
+        }
+        .hero-title { 
+            font-size: clamp(3.5rem, 12vw, 9rem); 
+            line-height: 1; 
+            margin-bottom: 2.5rem;
+            font-weight: 900;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .hero-subtitle {
+            font-size: 0.8rem;
+            letter-spacing: 0.8rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.7;
+            text-transform: uppercase;
+        }
+
+        /* --- Page 2: Necklaces (NECKLACES) --- */
+        .necklaces {
+            background-image: url('necklaces.png');
+            align-items: flex-end;
+            text-align: right;
+        }
+        .necklaces .overlay { 
+            background: linear-gradient(80deg, rgba(0,0,0,0.9) 30%, rgba(0,0,0,0.2) 100%); 
+        }
+        .necklaces .content-box {
+            background: rgba(10, 10, 10, 0.4);
+            backdrop-filter: blur(30px);
+            padding: 5rem;
+            border: 1px solid var(--glass-border);
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .necklaces .content-box::before { 
+            content: ''; 
+            position: absolute; 
+            top: -2px; 
+            left: -2px; 
+            width: 80px; 
+            height: 80px; 
+            border-top: 1px solid var(--gold); 
+            border-left: 1px solid var(--gold); 
+        }
+        .necklaces .content-box::after { 
+            content: ''; 
+            position: absolute; 
+            bottom: -2px; 
+            right: -2px; 
+            width: 80px; 
+            height: 80px; 
+            border-bottom: 1px solid var(--gold); 
+            border-right: 1px solid var(--gold); 
+        }
+
+        /* --- Page 3: Earrings --- */
+        .earrings { 
+            background-image: url('https://images.unsplash.com/photo-1635767798638-3e25273a8236?auto=format&fit=crop&q=80&w=2070'); 
+        }
+
+        /* --- Page 4: Bestsellers --- */
+        .bestsellers { 
+            background: var(--bg-dark);
+            min-height: auto;
+            padding: 10rem 5%;
+        }
+        .bestseller-grid { 
+            display: flex; 
+            gap: 4rem; 
+            justify-content: center; 
+            margin-top: 5rem; 
+            flex-wrap: wrap; 
+        }
+        .product-card {
+            width: 400px; 
+            background: rgba(20, 20, 20, 0.5);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 2.5rem;
+            transition: var(--transition);
+            display: flex; 
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+        .product-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--gold);
+        }
+        .product-img {
+            height: 450px; 
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 2.5rem;
+            filter: grayscale(0.2);
+            transition: var(--transition);
+        }
+        .product-card:hover .product-img {
+            filter: grayscale(0);
+            transform: scale(1.05);
+        }
+
+        .section-title { font-size: 5rem; margin-bottom: 2rem; line-height: 1.1; font-weight: 700; }
+        .cta-btn { 
+            display: inline-block; 
+            padding: 1.2rem 4rem; 
+            border: 1px solid #fff; 
+            color: #fff; 
+            text-decoration: none; 
+            font-size: 0.75rem; 
+            letter-spacing: 0.4rem; 
+            text-transform: uppercase; 
+            transition: var(--transition); 
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: #fff;
+            transition: var(--transition);
+            z-index: -1;
+        }
+        .cta-btn:hover { color: #000; }
+        .cta-btn:hover::after { left: 0; }
+
+        .reveal { opacity: 0; transform: translateY(50px); transition: all 1.8s cubic-bezier(0.19, 1, 0.22, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        footer { 
+            padding: 8rem 10%; 
+            background: #000; 
+            display: flex; 
+            flex-direction: column;
+            align-items: center; 
+            gap: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 4rem; }
+            .section-title { font-size: 3rem; }
+            .necklaces .content-box { padding: 3rem; }
+        }
+    </style>
+</head>
+<body>
+    <div id="progress"></div>
+    <div id="cursor"></div>
+    <div id="cursor-ring"></div>
+
+    <nav>
+        <a href="#" class="logo">AURA</a>
+        <div class="nav-links">
+            <a href="#hero">Entrance</a>
+            <a href="#necklaces">Necklaces</a>
+            <a href="#earrings">Earrings</a>
+            <a href="#bestsellers">Bestsellers</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero" id="hero">
+            <div class="overlay"></div>
+            <div class="content-box">
+                <div class="hero-centerpiece reveal" style="width: 350px; height: 350px; background: url('https://images.unsplash.com/photo-1599643477193-43bd112bb60a?auto=format&fit=crop&q=80&w=800') center no-repeat; background-size: contain; filter: drop-shadow(0 0 50px rgba(201, 168, 76, 0.4)); margin: 0 auto 3rem; animation: heroFloat 4s ease-in-out infinite;"></div>
+                <div class="hero-subtitle reveal">The Obsidian Collective</div>
+                <h1 class="hero-title reveal">ETERNAL<br>LEGACY</h1>
+                <a href="#necklaces" class="cta-btn reveal">Explore the Art</a>
+            </div>
+
+            <style>
+                @keyframes heroFloat {
+                    0%, 100% { transform: translateY(0); }
+                    50% { transform: translateY(-20px); }
+                }
+            </style>
+        </section>
+
+        <section class="necklaces" id="necklaces">
+            <div class="overlay"></div>
+            <div class="content-box">
+                <h2 class="section-title reveal">PEARL<br>MAJESTY</h2>
+                <p class="reveal" style="font-style: italic; margin-bottom: 2.5rem; font-size: 1.5rem; opacity: 0.8;">The Crown Jewels of Modern Opulence</p>
+                <a href="#" class="cta-btn reveal">View Collection</a>
+            </div>
+        </section>
+
+        <section class="earrings" id="earrings">
+            <div class="overlay"></div>
+            <div class="content-box">
+                <h2 class="section-title reveal">SOLITAIRE<br>ESSENCE</h2>
+                <p class="reveal" style="font-style: italic; margin-bottom: 2rem; font-size: 1.2rem;">Precision cut. Unmatched clarity.</p>
+                <a href="#" class="cta-btn reveal">Shop Now</a>
+            </div>
+        </section>
+
+        <section class="bestsellers" id="bestsellers">
+            <div class="content-box" style="max-width: 100%;">
+                <h2 class="section-title reveal" style="text-align: center;">CURATED CLASSICS</h2>
+                <div class="bestseller-grid">
+                     <div class="product-card reveal">
+                        <div class="product-img" style="background-image: url('product1.png');"></div>
+                        <h4>Velvet Choker</h4>
+                        <p style="color: var(--gold); margin-top: 1rem; font-size: 1.2rem;">$45,000</p>
+                     </div>
+                     <div class="product-card reveal">
+                        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&q=80&w=800');"></div>
+                        <h4>Obsidian Studs</h4>
+                        <p style="color: var(--gold); margin-top: 1rem; font-size: 1.2rem;">$12,000</p>
+                     </div>
+                     <div class="product-card reveal">
+                        <div class="product-img" style="background-image: url('product3.png')"></div>
+                        <h4>Emerald Grace</h4>
+                        <p style="color: var(--gold); margin-top: 1rem; font-size: 1.2rem;">$68,000</p>
+                     </div>
+                     <div class="product-card reveal">
+                        <div class="product-img" style="background-image: url('product4.png');"></div>
+                        <h4>Sapphire Nights</h4>
+                        <p style="color: var(--gold); margin-top: 1rem; font-size: 1.2rem;">$54,000</p>
+                     </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="muse" id="muse" style="background-image: url('https://images.unsplash.com/photo-1744822220368-c380740bfc7f?q=80&w=2070&auto=format&fit=crop'); min-height: 100vh; background-size: cover; background-position: center top; background-attachment: fixed; position: relative; display: flex; align-items: center; padding: 10rem 10%;">
+            <div class="overlay" style="position: absolute; inset: 0; background: linear-gradient(to right, rgba(0,0,0,0.8), transparent); z-index: 1;"></div>
+            <div class="content-box" style="position: relative; z-index: 2; max-width: 600px;">
+                <span class="reveal" style="letter-spacing: 0.8rem; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 1.5rem; font-size: 0.8rem;">The Muse</span>
+                <h2 class="section-title reveal" style="font-size: 6rem;">BORN TO<br>BEHOLD</h2>
+                <p class="section-desc reveal" style="font-size: 1.4rem; opacity: 0.7; margin-bottom: 3rem; font-style: italic;">Every piece is crafted to reflect the light within. Experience the collection that defines a generation of grace.</p>
+                <a href="collection.html" class="cta-btn reveal">View Editorial</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="logo">AURA</div>
+        <div style="opacity: 0.4; font-size: 0.8rem; letter-spacing: 0.2rem;">© 2026 THE ATELIER. SINCE 1924.</div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cursor = document.getElementById('cursor');
+            const ring = document.getElementById('cursor-ring');
+            
+            document.addEventListener('mousemove', (e) => {
+                const x = e.clientX;
+                const y = e.clientY;
+                cursor.style.transform = `translate(${x}px, ${y}px)`;
+                // Smooth follow for the ring
+                ring.animate({
+                    transform: `translate(${x - 20}px, ${y - 20}px)`
+                }, { duration: 600, fill: "forwards" });
+            });
+
+            window.addEventListener('scroll', () => {
+                const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+                document.getElementById('progress').style.width = scrolled + '%';
+            });
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { 
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // --- Clean Deep Parallax (Text & Background) ---
+            const contentBoxes = document.querySelectorAll('.content-box');
+            
+            function handleTextParallax() {
+                const viewportCenter = window.innerHeight / 2;
+                
+                contentBoxes.forEach(box => {
+                    const section = box.closest('section');
+                    if (!section) return;
+                    
+                    // Calculate distance from center of viewport
+                    const rect = section.getBoundingClientRect();
+                    const sectionCenter = rect.top + rect.height / 2;
+                    const distance = sectionCenter - viewportCenter;
+                    
+                    // Assign different parallax speeds to different sections for depth
+                    let speed = 0.15; 
+                    if(section.classList.contains('hero')) speed = 0.25;
+                    else if(section.classList.contains('necklaces')) speed = 0.12;
+                    else if(section.classList.contains('earrings')) speed = 0.18;
+                    else if(section.classList.contains('bestsellers')) speed = 0.05; // Very subtle for grid
+                    else if(section.classList.contains('muse')) speed = 0.2;
+                    
+                    const offset = distance * speed;
+                    box.style.transform = `translateY(${offset}px)`;
+                });
+                
+                requestAnimationFrame(handleTextParallax);
+            }
+            
+            handleTextParallax();
+        });
+    </script>
+</body>
+</html>

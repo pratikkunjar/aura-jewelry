@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | The Collection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,400&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #050505;
+            --gold: #C9A84C;
+            --transition: all 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+
+        body {
+            background-color: var(--bg-deep);
+            color: #fff;
+            font-family: 'Cormorant Garamond', serif;
+            overflow: hidden;
+        }
+
+        #cursor { position: fixed; width: 6px; height: 6px; background: #fff; border-radius: 50%; pointer-events: none; z-index: 9999; mix-blend-mode: difference; }
+        #cursor-ring { position: fixed; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.2); border-radius: 50%; pointer-events: none; z-index: 9998; transition: all 0.15s ease-out; }
+
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 3rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            letter-spacing: 0.5rem;
+            text-decoration: none;
+            color: #fff;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .back-btn {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.7rem;
+            letter-spacing: 0.3rem;
+            text-transform: uppercase;
+            opacity: 0.6;
+            transition: var(--transition);
+        }
+        .back-btn:hover { opacity: 1; letter-spacing: 0.4rem; }
+
+        .hero-split {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-image {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://images.unsplash.com/photo-1599643478123-212f279672e4?auto=format&fit=crop&q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.7);
+            transform: scale(1.1);
+            transition: transform 10s ease-out;
+        }
+
+        .hero-split:hover .hero-image { transform: scale(1); }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(0,0,0,0.9) 20%, rgba(0,0,0,0.2) 100%);
+            z-index: 1;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            padding-left: 10%;
+            max-width: 800px;
+        }
+
+        .subtitle {
+            font-size: 0.8rem;
+            letter-spacing: 0.8rem;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            display: block;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: revealUp 1.5s forwards 0.5s;
+        }
+
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 8rem;
+            line-height: 0.9;
+            margin-bottom: 3rem;
+            font-weight: 900;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: revealUp 1.5s forwards 0.8s;
+        }
+
+        .desc {
+            font-size: 1.5rem;
+            font-style: italic;
+            opacity: 0.6;
+            max-width: 500px;
+            margin-bottom: 4rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: revealUp 1.5s forwards 1.1s;
+        }
+
+        @keyframes revealUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 5rem;
+            left: 10%;
+            font-size: 0.6rem;
+            letter-spacing: 0.3rem;
+            text-transform: uppercase;
+            opacity: 0.4;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .scroll-line {
+            width: 50px;
+            height: 1px;
+            background: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        .scroll-line::after {
+            content: '';
+            position: absolute;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gold);
+            animation: scrollProgress 2s infinite;
+        }
+
+        @keyframes scrollProgress {
+            to { left: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div id="cursor"></div>
+    <div id="cursor-ring"></div>
+
+    <nav>
+        <a href="ring.html" class="logo">AURA</a>
+        <a href="ring.html" class="back-btn">Back to Home</a>
+    </nav>
+
+    <main class="hero-split">
+        <div class="hero-image"></div>
+        <div class="overlay"></div>
+        <div class="content">
+            <span class="subtitle">The Editorial</span>
+            <h1 class="title">TIMELESS<br>SILHOUETTE</h1>
+            <p class="desc">Where the curves of the neck meet the craftsmanship of the diamond. A symphony of light and shadow.</p>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-line"></div>
+            <span>Scroll to explore</span>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+            document.getElementById('cursor').style.transform = `translate(${x}px, ${y}px)`;
+            document.getElementById('cursor-ring').animate({
+                transform: `translate(${x - 20}px, ${y - 20}px)`
+            }, { duration: 600, fill: "forwards" });
+        });
+    </script>
+</body>
+</html>
